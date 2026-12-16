@@ -12,6 +12,10 @@ on:
                 description: "Tag to deploy"
                 required: true
                 type: string
+        secrets:
+            FIREBASE_SERVICE_ACCOUNT_WHATSAPPAPIJS:
+                description: "Firebase service account used to deploy hosting"
+                required: true
 
 jobs:
     build:
@@ -70,8 +74,10 @@ jobs:
                   ref: gh-pages
 
             - name: Check if tag exists
+              env:
+                  TAG_NAME: ${{ inputs.tag_name }}
               run: |
-                  if [ $(git tag -l "${{ inputs.tag_name }}") ]; then
+                  if [ -n "$(git tag -l "$TAG_NAME")" ]; then
                     echo "Tag doesn't exists"
                     exit 1
                   fi
@@ -79,7 +85,9 @@ jobs:
             - name: Create Endpoint
               # The endpoint shouldn't exists
               # The code is only executed on releases
-              run: mkdir ${{ inputs.tag_name }}
+              env:
+                  TAG_NAME: ${{ inputs.tag_name }}
+              run: mkdir -- "$TAG_NAME"
 
             - name: Copy docs into Endpoint
               uses: actions/download-artifact@v7
