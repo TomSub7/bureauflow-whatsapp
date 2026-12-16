@@ -121,6 +121,7 @@ jobs:
         needs: publish-npm
 
         uses: ./.github/workflows/web-release.yml
-        secrets: inherit
+        secrets:
+            FIREBASE_SERVICE_ACCOUNT_WHATSAPPAPIJS: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_WHATSAPPAPIJS }}
         with:
             tag_name: ${{ github.event.release.tag_name }}
