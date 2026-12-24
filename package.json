@@ -140,7 +140,7 @@
         "url": "git+https://github.com/Secreto31126/whatsapp-api-js.git"
     },
     "devDependencies": {
-        "@adonisjs/http-server": "7.7.0",
+        "@adonisjs/http-server": "7.8.1",
         "@azure/functions": "^4.7.0",
         "@eslint/js": "9.39.1",
         "@reporters/github": "1.11.0",
@@ -155,13 +155,35 @@
         "eslint": "9.39.1",
         "eslint-config-prettier": "10.1.8",
         "eslint-plugin-tsdoc": "0.5.0",
-        "glob": "13.0.0",
+        "glob": "13.0.7",
         "globals": "16.5.0",
         "prettier": "3.7.4",
         "sinon": "21.0.0",
         "typedoc": "0.28.15",
         "typescript": "5.9.3",
         "typescript-eslint": "8.48.1",
-        "undici": "7.16.0"
+        "undici": "7.30.5"
+    },
+    "overrides": {
+        "@fastify/busboy": "3.2.7",
+        "@humanfs/node": "0.16.8",
+        "@isaacs/brace-expansion": "5.0.1",
+        "brace-expansion@1": "1.1.22",
+        "brace-expansion@2": "2.1.8",
+        "flatted": "3.6.1",
+        "js-yaml": "4.3.3",
+        "linkify-it": "5.0.4",
+        "lodash": "4.18.1",
+        "markdown-it": "14.4.0",
+        "minimatch@3": "3.1.5",
+        "minimatch@9": "9.0.9",
+        "minimatch@10": "10.2.6",
+        "path-to-regexp@6": "6.3.0",
+        "picomatch@2": "2.3.2",
+        "picomatch@4": "4.0.7",
+        "qs": "6.17.2",
+        "tar": "8.2.0",
+        "tmp": "0.2.7",
+        "undici@5": "5.29.0"
     }
 }
